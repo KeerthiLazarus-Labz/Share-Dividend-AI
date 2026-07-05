@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share Dividend AI - Indian stock dividend guide and portfolio helper</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-theme="dark">
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <i class="fa-solid fa-chart-line"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Dividend AI</h1>
+          <span>BSE & NSE Guide</span>
+        </div>
+      </div>
+      
+      <nav class="nav-menu">
+        <li class="nav-item active" data-tab="dashboard">
+          <button><i class="fa-solid fa-gauge"></i> Dashboard</button>
+        </li>
+        <li class="nav-item" data-tab="calculator">
+          <button><i class="fa-solid fa-calculator"></i> Dividend Calculator</button>
+        </li>
+        <li class="nav-item" data-tab="chat">
+          <button><i class="fa-solid fa-brain"></i> AI Assistant</button>
+        </li>
+        <li class="nav-item" data-tab="guide">
+          <button><i class="fa-solid fa-book-open"></i> Learn & Guide</button>
+        </li>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="avatar">U</div>
+          <div class="user-info">
+            <p>Investor Account</p>
+            <span>Virtual Mode</span>
+          </div>
+        </div>
+        <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Theme">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+      </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Mobile Header -->
+      <header class="content-header">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <button class="menu-mobile-btn" id="mobile-menu-btn" title="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="header-title">
+            <h2>Share Dividend AI</h2>
+            <p id="current-date-info">Indian Stock Markets Tracker • Today is July 5, 2026</p>
+          </div>
+        </div>
+        
+        <div class="market-status">
+          <div class="status-badge">
+            <div class="status-indicator open"></div>
+            <span>NSE: LIVE</span>
+          </div>
+          <div class="status-badge">
+            <div class="status-indicator open"></div>
+            <span>BSE: LIVE</span>
+          </div>
+        </div>
+      </header>
+      
+      <!-- TAB 1: DASHBOARD -->
+      <section class="tab-panel active" id="dashboard-panel">
+        
+        <!-- Widgets Summary Rows -->
+        <div class="widgets-summary">
+          <div class="stat-card emerald">
+            <div class="stat-icon"><i class="fa-solid fa-percent"></i></div>
+            <h3>Avg. Yield</h3>
+            <div class="stat-value" id="stat-avg-yield">--%</div>
+            <div class="stat-desc">Top BSE & NSE dividend stocks</div>
+          </div>
+          <div class="stat-card indigo">
+            <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h3>Tracked Stocks</h3>
+            <div class="stat-value" id="stat-total-tracked">--</div>
+            <div class="stat-desc">Blue-chip dividend payers</div>
+          </div>
+          <div class="stat-card rose">
+            <div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+            <h3>Next Dividend</h3>
+            <div class="stat-value" id="stat-next-div">--</div>
+            <div class="stat-desc" id="stat-total-payouts">Next Ex-date</div>
+          </div>
+          <div class="stat-card amber">
+            <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
+            <h3>Tax Rule (TDS)</h3>
+            <div class="stat-value">10%</div>
+            <div class="stat-desc">Applies on dividends > ₹5,000</div>
+          </div>
+        </div>
+        
+        <!-- Highlight Cards (Top % Dividends) -->
+        <h3 class="section-title"><i class="fa-solid fa-star"></i> Top Yielding Stocks</h3>
+        <div class="top-cards-container" id="top-yielders-grid">
+          <!-- Top cards rendered via JS -->
+        </div>
+        
+        <!-- Search & Advanced Filter Controls -->
+        <h3 class="section-title"><i class="fa-solid fa-calendar-days"></i> Upcoming Dividend Schedule</h3>
+        
+        <div class="table-controls">
+          <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" class="search-input" id="search-stock" placeholder="Search by Stock Name or Ticker (e.g. TCS, Vedanta)...">
+          </div>
+          <div class="filter-selects">
+            <select class="custom-select" id="filter-exchange">
+              <option value="all">All Exchanges</option>
+              <option value="nse">NSE</option>
+              <option value="bse">BSE</option>
+            </select>
+            <select class="custom-select" id="filter-sector">
+              <option value="all">All Sectors</option>
+              <!-- Sectors populated via JS -->
+            </select>
+          </div>
+        </div>
+        
+        <!-- Upcoming Dividend List Table -->
+        <div class="schedule-table-wrapper">
+          <table class="schedule-table" id="upcoming-table">
+            <thead>
+              <tr>
+                <th>Stock / Ticker</th>
+                <th>Price (₹)</th>
+                <th>Yield (%)</th>
+                <th>Dividend (₹)</th>
+                <th>Ex-Dividend Date</th>
+                <th>Last Date to Buy</th>
+                <th>Expected Payout</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Data populated via JS -->
+            </tbody>
+          </table>
+        </div>
+        
+      </section>
+      
+      <!-- TAB 2: DIVIDEND CALCULATOR -->
+      <section class="tab-panel" id="calculator-panel">
+        <h3 class="section-title"><i class="fa-solid fa-calculator"></i> Dividend Income Calculator</h3>
+        
+        <div class="calculator-grid">
+          
+          <!-- Input Configuration Panel -->
+          <div class="calc-input-panel">
+            <div class="input-group">
+              <label for="calc-stock-select">Select Dividend Stock</label>
+              <select class="calc-number-input" id="calc-stock-select">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+            
+            <div class="input-group">
+              <label>Calculation Method</label>
+              <div class="toggle-group">
+                <button class="toggle-btn active" id="calc-type-shares">By Share Quantity</button>
+                <button class="toggle-btn" id="calc-type-amount">By Investment Capital</button>
+              </div>
+              <input type="number" class="calc-number-input" id="calc-num-input" value="100">
+            </div>
+            
+            <div class="input-group">
+              <label id="slider-label">Number of Shares</label>
+              <input type="range" class="calc-range-slider" id="calc-slider" min="10" max="1000" step="10" value="100">
+            </div>
+          </div>
+          
+          <!-- Results Payout Panel -->
+          <div class="calc-result-panel">
+            <div class="calc-summary-card">
+              <div class="calc-summary-val">
+                <span>Estimated Net Dividend Payout</span>
+                <p id="res-net-div">₹0.00</p>
+              </div>
+              <i class="fa-solid fa-coins" style="font-size: 3rem; color: var(--accent-emerald); opacity: 0.8;"></i>
+            </div>
+            
+            <div class="calc-secondary-grid">
+              <div class="calc-mini-card">
+                <span>Total Investment Cost</span>
+                <p id="res-total-invested">₹0</p>
+              </div>
+              <div class="calc-mini-card">
+                <span>Shares Purchased</span>
+                <p id="res-shares">0</p>
+              </div>
+              <div class="calc-mini-card">
+                <span>Expected Gross Dividend</span>
+                <p id="res-gross-div">₹0.00</p>
+              </div>
+              <div class="calc-mini-card" style="border-color: rgba(244, 63, 94, 0.2);">
+                <span>Estimated Tax (10% TDS)</span>
+                <p id="res-tds" style="color: var(--accent-rose);">₹0.00</p>
+              </div>
+            </div>
+            
+            <!-- Dynamic Countdown Alert Banner -->
+            <div class="calc-warning-banner">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <div>
+                <p id="calc-warning-text">Select a stock to view dividend eligibility dates.</p>
+                <span id="calc-warning-countdown">--</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+      
+      <!-- TAB 3: AI ASSISTANT -->
+      <section class="tab-panel" id="chat-panel">
+        <h3 class="section-title"><i class="fa-solid fa-brain"></i> Share Dividend AI Assistant</h3>
+        
+        <div class="chat-container">
+          <!-- Chat Messages Area -->
+          <div class="chat-messages" id="chat-messages-container">
+            <!-- Messages populated via JS -->
+          </div>
+          
+          <!-- Chips Suggestion Controls -->
+          <div class="suggestion-chips" id="chat-chips-container">
+            <!-- Chips populated via JS -->
+          </div>
+          
+          <!-- Message input form controls -->
+          <div class="chat-input-wrapper">
+            <input type="text" class="chat-input" id="chat-user-input" placeholder="Ask AI about stock dividends, strategies, tax rules (e.g. 'ITC dividend details', 'What is ex-date?')...">
+            <button class="chat-send-btn" id="chat-send-btn" title="Send Message">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+      
+      <!-- TAB 4: EDUCATIONAL GUIDE -->
+      <section class="tab-panel" id="guide-panel">
+        <h3 class="section-title"><i class="fa-solid fa-book-open"></i> Guide to Dividend Investing</h3>
+        
+        <div class="guide-sections-grid">
+          
+          <!-- Key Terms Definitions Accordion -->
+          <div>
+            <h4 class="section-title" style="font-size: 1.1rem; margin-bottom: 16px;"><i class="fa-solid fa-circle-question"></i> Essential Dividend Concepts</h4>
+            <div class="terms-grid" id="guide-terms-grid">
+              <!-- Population via JS -->
+            </div>
+          </div>
+          
+          <!-- Strategy and Taxes Panel -->
+          <div class="guide-strategies-panel">
+            
+            <div class="strat-card-guide">
+              <h3><i class="fa-solid fa-chart-line"></i> Dividend Growth Strategy</h3>
+              <p>Reinvest dividends back into companies with a history of increasing their payouts annually. Look for moderate payout ratios (35% to 65%) indicating the company retains enough capital to expand while rewarding shareholders.</p>
+            </div>
+            
+            <div class="strat-card-guide" style="border-color: rgba(99, 102, 241, 0.2);">
+              <h3><i class="fa-solid fa-shield-halved"></i> High Yield Safety Check</h3>
+              <p>Extremely high yields (over 10%) can sometimes be a trap. Verify if the stock price has fallen drastically, which inflates the yield percentage. A sustainable yield is usually backed by consistent operational cash flows.</p>
+            </div>
+            
+            <div class="tax-guide-banner">
+              <h3><i class="fa-solid fa-receipt"></i> Taxes & TDS on Indian Share Dividends</h3>
+              <p>Under Indian income tax rules, dividend income is taxable in the hands of shareholders at slab rates. Tax Deducted at Source (TDS) is deducted before payout:</p>
+              <ul>
+                <li><strong>10% TDS</strong> is deducted if dividend payment from a single company exceeds ₹5,000 in a financial year.</li>
+                <li><strong>Form 15G / 15H</strong> can be submitted to the registrar to avoid deduction if your total income is below the taxable limit.</li>
+              </ul>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+      
+    </main>
+  </div>
+  
+  <!-- STOCK DETAIL MODAL OVERLAY -->
+  <div class="modal-overlay" id="stock-detail-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close-btn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="modal-body">
+        
+        <!-- Modal Top Title & Key Info -->
+        <div class="modal-header-section">
+          <div>
+            <div class="modal-ticker-title">
+              <span class="ticker-badge" id="modal-ticker" style="font-size: 1.1rem; padding: 6px 12px;">--</span>
+              <h2 class="modal-title-h2" id="modal-title">Stock Name</h2>
+            </div>
+            <span class="modal-sector-label" id="modal-sector">Sector</span>
+          </div>
+          <div class="modal-price-yield">
+            <p class="modal-price-num" id="modal-price">₹0.00</p>
+            <span class="modal-yield-num" id="modal-yield">0.00% Yield</span>
+          </div>
+        </div>
+        
+        <!-- Key Stock Parameters Grid -->
+        <div class="modal-parameters-grid">
+          <div class="param-box">
+            <span>P/E Ratio</span>
+            <p id="modal-pe">--</p>
+          </div>
+          <div class="param-box">
+            <span>Market Cap</span>
+            <p id="modal-market-cap">--</p>
+          </div>
+          <div class="param-box">
+            <span>Payout Ratio</span>
+            <p id="modal-payout">--</p>
+          </div>
+          <div class="param-box">
+            <span>5-Yr Div Growth</span>
+            <p id="modal-growth">--</p>
+          </div>
+        </div>
+        
+        <!-- Upcoming Dividend Details Payout Box -->
+        <h4 class="section-title" style="font-size: 1.05rem; margin-bottom: 12px;"><i class="fa-solid fa-calendar"></i> Dividend Dates</h4>
+        <div class="modal-dates-row">
+          <div class="modal-date-item">
+            <span>Ex-Dividend Date</span>
+            <p id="modal-ex-date">--</p>
+          </div>
+          <div class="modal-date-item">
+            <span>Record Date</span>
+            <p id="modal-record-date">--</p>
+          </div>
+          <div class="modal-date-item" style="border-left: 2px solid rgba(255,255,255,0.08); padding-left: 16px;">
+            <span style="color: var(--accent-rose); font-weight: 600;">Last Date to Buy</span>
+            <p id="modal-buy-date" style="color: var(--text-primary); font-weight: 700;">--</p>
+          </div>
+          <div class="modal-date-item">
+            <span>Payment Date</span>
+            <p id="modal-pay-date">--</p>
+          </div>
+          <div class="modal-date-item">
+            <span>Frequency</span>
+            <p id="modal-frequency">--</p>
+          </div>
+        </div>
+        
+        <!-- History Dividend Bar Graph -->
+        <h4 class="section-title" style="font-size: 1.05rem; margin-bottom: 12px;"><i class="fa-solid fa-chart-bar"></i> Dividend Payout History</h4>
+        <div class="modal-chart-section" style="position: relative; height: 220px; width: 100%;">
+          <canvas id="modal-chart-canvas"></canvas>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+  
+  <!-- App JS Script Module Entrypoint -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
